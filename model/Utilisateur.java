@@ -1,45 +1,85 @@
 package model;
 
 public class Utilisateur {
-    protected int id;
-    protected String nom;
-    protected String email;
-    protected String role;
+    public int id;
+    public String nom;
+    public String prenom;
+    public String mail;
+    public String numero;
+    public String motDePasse;
 
-    public Utilisateur(int id, String nom, String email, String role) {
+    public Utilisateur(int id, String nom, String prenom, String mail, String numero, String motDePasse) {
         this.id = id;
         this.nom = nom;
-        this.email = email;
-        this.role = role;
+        this.prenom = prenom;
+        this.mail = mail;
+        this.numero = numero;
+        this.motDePasse = motDePasse;
     }
 
-    public String getNom() { return nom; }
-    public String getEmail() { return email; }
-    public String getRole() { return role; }
+    public boolean seConnecter(String email, String password) {
+        return this.mail.equals(email) && this.motDePasse.equals(password);
+    }
 
-    // Généralisation : ChefDeProjet hérite de Developpeur
+    public void seDeconnecter() {
+        System.out.println(nom + " " + prenom + " s'est déconnecté.");
+    }
+
+    public static class Administrateur extends Utilisateur {
+        public Administrateur(int id, String nom, String prenom, String mail, String numero, String motDePasse) {
+            super(id, nom, prenom, mail, numero, motDePasse);
+        }
+        public void gererUtilisateurs() {
+            System.out.println("Gestion des utilisateurs par " + nom);
+        }
+    }
+
     public static class Developpeur extends Utilisateur {
-        public Developpeur(int id, String nom, String email) {
-            super(id, nom, email, "Developpeur");
+        public String specialite;
+
+        public Developpeur(int id, String nom, String prenom, String mail, String numero, String motDePasse, String specialite) {
+            super(id, nom, prenom, mail, numero, motDePasse);
+            this.specialite = specialite;
+        }
+
+        public void mettreAJourTache(Tache t) {
+            System.out.println("Tâche " + t.titre + " mise à jour par " + nom);
         }
     }
 
     public static class Testeur extends Utilisateur {
-        public Testeur(int id, String nom, String email) {
-            super(id, nom, email, "Testeur");
+        public Testeur(int id, String nom, String prenom, String mail, String numero, String motDePasse) {
+            super(id, nom, prenom, mail, numero, motDePasse);
+        }
+
+        public void testerUneTache(Tache t) {
+            System.out.println("Test de la tâche : " + t.titre);
+        }
+
+        public void signalerUnBug(Bug b) {
+            System.out.println("Bug signalé : " + b.description);
         }
     }
 
     public static class ChefDeProjet extends Developpeur {
-        public ChefDeProjet(int id, String nom, String email) {
-            super(id, nom, email);
-            this.role = "ChefDeProjet";
+        public ChefDeProjet(int id, String nom, String prenom, String mail, String numero, String motDePasse, String specialite) {
+            super(id, nom, prenom, mail, numero, motDePasse, specialite);
         }
-    }
 
-    public static class Administrateur extends Utilisateur {
-        public Administrateur(int id, String nom, String email) {
-            super(id, nom, email, "Administrateur");
+        public void creerTache(Tache t) {
+            System.out.println("Tâche créée : " + t.titre);
+        }
+
+        public void assignerTache(Tache t, Developpeur d) {
+            System.out.println("Tâche " + t.titre + " assignée à " + d.nom);
+        }
+
+        public void validerLivrable(Livrable l) {
+            l.valider();
+        }
+
+        public void consulterRapports() {
+            System.out.println("Consultation des rapports par le chef de projet " + nom);
         }
     }
 }
