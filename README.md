@@ -10,7 +10,7 @@ Mini-projet de Génie Logiciel (L3) — Projet 14
 ## Équipe
 - Chef de projet : seraiaia ghoufrane
 - Analyste : afif maya
-- Architecte concepteur : kharachi rayane
+- Architecte concepteur : kharachi rayenne
 - Codeur : bouteraa ines
 - Testeur : boudjlel raounak
 
