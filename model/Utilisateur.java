@@ -56,7 +56,7 @@ public class Utilisateur {
             System.out.println("Test de la tâche : " + t.titre);
         }
 
-        public void signalerUnBug(Bug b) {
+        public void signalerUnBug(Tache.Bug b) {
             System.out.println("Bug signalé : " + b.description);
         }
     }
@@ -74,7 +74,7 @@ public class Utilisateur {
             System.out.println("Tâche " + t.titre + " assignée à " + d.nom);
         }
 
-        public void validerLivrable(Livrable l) {
+        public void validerLivrable(Tache.Livrable l) {
             l.valider();
         }
 
